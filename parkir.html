@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkir Family Mart</title>
+</head>
+<body>
+    <h1>Harga Parkir Family Mart</h1>
+    <label for="in">jam masuk : </label>
+    <input type="number" id="in">
+    <br>
+    <label for="out">Jam Keluar</label>
+    <input type="number" id="out">
+    <br>
+    <span id="durasi"></span>
+    <br>    
+    <span id="hasil"></span>
+    <br>
+    <button type="button" onclick="hitung_parkir()">Hitung</button>
+
+    <script>
+       
+    </script> function hitung_parkir() {
+            let jam_masuk = document.getElementById("in").value;
+            let jam_keluar = document.getElementById("out").value;
+            let durasi_parkir = jam_keluar - jam_masuk;
+
+            let tarif_awal = 3000;
+            let selisih_waktu = Math.round(durasi_parkir-2);
+            let tarif_lanjut = selisih_waktu * 1000;
+            let total_biaya = tarif_awal + tarif_lanjut;
+
+            document.getElementById("durasi").innerHTML = "durasi_parkir =" + durasi_parkir + "jam";
+            document.getElementById("hasil").innerHTML = "total_biaya = Rp. " + total_biaya;
+        }
+</body>
+</html>
